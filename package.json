@@ -1,0 +1,14 @@
+{
+  "name": "sameto",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "*",
+    "sqlite3": "*",
+    "cors": "*",
+    "body-parser": "*"
+  }
+}

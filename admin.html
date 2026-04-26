@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+<style>
+body{font-family:Arial;padding:20px}
+input,button{padding:10px;margin:5px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:10px}
+#panel{display:none}
+</style>
+</head>
+<body>
+
+<h1>Адмінка</h1>
+
+<div id="loginBox">
+  <input id="login" placeholder="login">
+  <input id="password" placeholder="password">
+  <button onclick="login()">Увійти</button>
+</div>
+
+<div id="panel">
+  <button onclick="load()">Оновити</button>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Ім'я</th><th>Телефон</th><th>Повідомлення</th><th>Статус</th><th>Дії</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+let token=null;
+
+function login(){
+fetch('/api/login',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+login:document.getElementById('login').value,
+password:document.getElementById('password').value
+})
+}).then(r=>r.json()).then(d=>{
+  if(d.ok){
+    token=d.token;
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('panel').style.display='block';
+    load();
+  } else alert('❌ Невірний логін');
+});
+}
+
+function load(){
+fetch('/api/requests',{headers:{auth:token}})
+.then(r=>r.json())
+.then(data=>{
+let html='';
+data.forEach(r=>{
+html+=`<tr>
+<td>${r.id}</td>
+<td>${r.name}</td>
+<td>${r.phone}</td>
+<td>${r.message}</td>
+<td>${r.status}</td>
+<td>
+<button onclick="status(${r.id},'done')">✔</button>
+</html>
